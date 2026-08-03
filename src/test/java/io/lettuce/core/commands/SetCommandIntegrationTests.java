@@ -103,7 +103,6 @@ public class SetCommandIntegrationTests extends TestSupport {
     @EnabledOnCommand("SDIFFCARD") // Redis 8.10
     void sdiffcard() {
         setupSet();
-        assertThat(redis.sdiffcard("key1")).isEqualTo(4);
         assertThat(redis.sdiffcard("key1", "key3")).isEqualTo(2);
         assertThat(redis.sdiffcard(list("key1", "key2", "key3"))).isEqualTo(2);
         assertThat(redis.sdiffcard("missing", "key1")).isEqualTo(0);
@@ -117,7 +116,6 @@ public class SetCommandIntegrationTests extends TestSupport {
         assertThat(redis.sdiffcard("key1", "key3", SDiffCardArgs.Builder.limit(1))).isEqualTo(1);
         assertThat(redis.sdiffcard("key1", "key3", SDiffCardArgs.Builder.limit(100))).isEqualTo(2);
         assertThat(redis.sdiffcard("key1", "key3", SDiffCardArgs.Builder.limit(0))).isEqualTo(2);
-        assertThat(redis.sdiffcard("key1", SDiffCardArgs.Builder.limit(1))).isEqualTo(1);
     }
 
     @Test
@@ -296,7 +294,6 @@ public class SetCommandIntegrationTests extends TestSupport {
     @EnabledOnCommand("SUNIONCARD") // Redis 8.10
     void sunioncard() {
         setupSet();
-        assertThat(redis.sunioncard("key1")).isEqualTo(4);
         assertThat(redis.sunioncard("key1", "key3")).isEqualTo(5);
         assertThat(redis.sunioncard(list("key1", "key2", "key3"))).isEqualTo(5);
         assertThat(redis.sunioncard("key1", "missing")).isEqualTo(4);
@@ -317,7 +314,6 @@ public class SetCommandIntegrationTests extends TestSupport {
         assertThat(redis.sunioncard("key1", "key3", SUnionCardArgs.Builder.limit(3))).isEqualTo(3);
         assertThat(redis.sunioncard("key1", "key3", SUnionCardArgs.Builder.limit(100))).isEqualTo(5);
         assertThat(redis.sunioncard("key1", "key3", SUnionCardArgs.Builder.limit(0))).isEqualTo(5);
-        assertThat(redis.sunioncard("key1", SUnionCardArgs.Builder.limit(2))).isEqualTo(2);
     }
 
     @Test

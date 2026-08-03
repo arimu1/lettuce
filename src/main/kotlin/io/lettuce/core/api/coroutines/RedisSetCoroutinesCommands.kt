@@ -67,15 +67,6 @@ interface RedisSetCoroutinesCommands<K : Any, V : Any> {
     fun sdiff(vararg keys: K): Flow<V>
 
     /**
-     * Compute the number of elements of the set stored at `key` without returning its members. With a single key, the difference is the set itself.
-     *
-     * @param key the key, must not be `null`.
-     * @return the cardinality of the set stored at `key`, or `0` when `key` does not exist.
-     * @since 7.7
-     */
-    suspend fun sdiffcard(key: K): Long?
-
-    /**
      * Compute the number of elements in the difference between the set stored at `key1` and the set stored at `key2`, without returning the difference itself. Non-existing keys are treated as empty sets; when `key1` does not exist the result is `0`.
      *
      * @param key1 the key of the set to subtract from, must not be `null`.
@@ -93,16 +84,6 @@ interface RedisSetCoroutinesCommands<K : Any, V : Any> {
      * @since 7.7
      */
     suspend fun sdiffcard(keys: List<K>): Long?
-
-    /**
-     * Compute the number of elements of the set stored at `key` without returning its members, applying [SDiffCardArgs]. With a single key, the difference is the set itself.
-     *
-     * @param key the key, must not be `null`.
-     * @param sdiffCardArgs the command arguments (`LIMIT`), must not be `null`.
-     * @return the cardinality of the set stored at `key`; when a limit is set, at most that limit.
-     * @since 7.7
-     */
-    suspend fun sdiffcard(key: K, sdiffCardArgs: SDiffCardArgs): Long?
 
     /**
      * Compute the number of elements in the difference between the set stored at `key1` and the set stored at `key2`, without returning the difference itself, applying [SDiffCardArgs]. Non-existing keys are treated as empty sets; when `key1` does not exist the result is `0`.
@@ -271,15 +252,6 @@ interface RedisSetCoroutinesCommands<K : Any, V : Any> {
     fun sunion(vararg keys: K): Flow<V>
 
     /**
-     * Compute the number of elements of the set stored at `key` without returning its members. With a single key, the union is the set itself.
-     *
-     * @param key the key, must not be `null`.
-     * @return the cardinality of the set stored at `key`, or `0` when `key` does not exist.
-     * @since 7.7
-     */
-    suspend fun sunioncard(key: K): Long?
-
-    /**
      * Compute the number of distinct elements in the union of the sets stored at `key1` and `key2` without returning the union itself. Non-existing keys are treated as empty sets.
      *
      * @param key1 the key of the first set, must not be `null`.
@@ -297,16 +269,6 @@ interface RedisSetCoroutinesCommands<K : Any, V : Any> {
      * @since 7.7
      */
     suspend fun sunioncard(keys: List<K>): Long?
-
-    /**
-     * Compute the number of elements of the set stored at `key` without returning its members, applying [SUnionCardArgs]. With a single key, the union is the set itself.
-     *
-     * @param key the key, must not be `null`.
-     * @param sunionCardArgs the command arguments (`APPROX`, `LIMIT`), must not be `null`.
-     * @return the cardinality of the set stored at `key`; when a limit is set, at most that limit.
-     * @since 7.7
-     */
-    suspend fun sunioncard(key: K, sunionCardArgs: SUnionCardArgs): Long?
 
     /**
      * Compute the number of distinct elements in the union of the sets stored at `key1` and `key2` without returning the union itself, applying [SUnionCardArgs]. Non-existing keys are treated as empty sets.

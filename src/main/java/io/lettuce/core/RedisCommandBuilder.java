@@ -2769,12 +2769,6 @@ class RedisCommandBuilder<K, V> extends BaseRedisCommandBuilder<K, V> {
         return createCommand(SDIFF, new ValueStreamingOutput<>(codec, channel), args);
     }
 
-    Command<K, V, Long> sdiffcard(K key) {
-        notNullKey(key);
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(1).addKey(key);
-        return createCommand(SDIFFCARD, new IntegerOutput<>(codec), args);
-    }
-
     Command<K, V, Long> sdiffcard(K key1, K key2) {
         LettuceAssert.notNull(key1, "Key1 " + MUST_NOT_BE_NULL);
         LettuceAssert.notNull(key2, "Key2 " + MUST_NOT_BE_NULL);
@@ -2786,14 +2780,6 @@ class RedisCommandBuilder<K, V> extends BaseRedisCommandBuilder<K, V> {
         LettuceAssert.notNull(keys, "Keys " + MUST_NOT_BE_NULL);
         LettuceAssert.isTrue(!keys.isEmpty(), "Keys " + MUST_NOT_BE_EMPTY);
         CommandArgs<K, V> args = new CommandArgs<>(codec).add(keys.size()).addKeys(keys);
-        return createCommand(SDIFFCARD, new IntegerOutput<>(codec), args);
-    }
-
-    Command<K, V, Long> sdiffcard(K key, SDiffCardArgs sdiffCardArgs) {
-        notNullKey(key);
-        LettuceAssert.notNull(sdiffCardArgs, "SDiffCardArgs " + MUST_NOT_BE_NULL);
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(1).addKey(key);
-        sdiffCardArgs.build(args);
         return createCommand(SDIFFCARD, new IntegerOutput<>(codec), args);
     }
 
@@ -3231,12 +3217,6 @@ class RedisCommandBuilder<K, V> extends BaseRedisCommandBuilder<K, V> {
         return createCommand(SUNION, new ValueStreamingOutput<>(codec, channel), args);
     }
 
-    Command<K, V, Long> sunioncard(K key) {
-        notNullKey(key);
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(1).addKey(key);
-        return createCommand(SUNIONCARD, new IntegerOutput<>(codec), args);
-    }
-
     Command<K, V, Long> sunioncard(K key1, K key2) {
         LettuceAssert.notNull(key1, "Key1 " + MUST_NOT_BE_NULL);
         LettuceAssert.notNull(key2, "Key2 " + MUST_NOT_BE_NULL);
@@ -3248,14 +3228,6 @@ class RedisCommandBuilder<K, V> extends BaseRedisCommandBuilder<K, V> {
         LettuceAssert.notNull(keys, "Keys " + MUST_NOT_BE_NULL);
         LettuceAssert.isTrue(!keys.isEmpty(), "Keys " + MUST_NOT_BE_EMPTY);
         CommandArgs<K, V> args = new CommandArgs<>(codec).add(keys.size()).addKeys(keys);
-        return createCommand(SUNIONCARD, new IntegerOutput<>(codec), args);
-    }
-
-    Command<K, V, Long> sunioncard(K key, SUnionCardArgs sunionCardArgs) {
-        notNullKey(key);
-        LettuceAssert.notNull(sunionCardArgs, "SUnionCardArgs " + MUST_NOT_BE_NULL);
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(1).addKey(key);
-        sunionCardArgs.build(args);
         return createCommand(SUNIONCARD, new IntegerOutput<>(codec), args);
     }
 

@@ -2821,11 +2821,6 @@ public abstract class AbstractRedisAsyncCommands<K, V> implements RedisAclAsyncC
     }
 
     @Override
-    public RedisFuture<Long> sdiffcard(K key) {
-        return dispatch(commandBuilder.sdiffcard(key));
-    }
-
-    @Override
     public RedisFuture<Long> sdiffcard(K key1, K key2) {
         return dispatch(commandBuilder.sdiffcard(key1, key2));
     }
@@ -2833,11 +2828,6 @@ public abstract class AbstractRedisAsyncCommands<K, V> implements RedisAclAsyncC
     @Override
     public RedisFuture<Long> sdiffcard(List<K> keys) {
         return dispatch(commandBuilder.sdiffcard(keys));
-    }
-
-    @Override
-    public RedisFuture<Long> sdiffcard(K key, SDiffCardArgs sdiffCardArgs) {
-        return dispatch(commandBuilder.sdiffcard(key, sdiffCardArgs));
     }
 
     @Override
@@ -3143,11 +3133,6 @@ public abstract class AbstractRedisAsyncCommands<K, V> implements RedisAclAsyncC
     }
 
     @Override
-    public RedisFuture<Long> sunioncard(K key) {
-        return dispatch(commandBuilder.sunioncard(key));
-    }
-
-    @Override
     public RedisFuture<Long> sunioncard(K key1, K key2) {
         return dispatch(commandBuilder.sunioncard(key1, key2));
     }
@@ -3155,11 +3140,6 @@ public abstract class AbstractRedisAsyncCommands<K, V> implements RedisAclAsyncC
     @Override
     public RedisFuture<Long> sunioncard(List<K> keys) {
         return dispatch(commandBuilder.sunioncard(keys));
-    }
-
-    @Override
-    public RedisFuture<Long> sunioncard(K key, SUnionCardArgs sunionCardArgs) {
-        return dispatch(commandBuilder.sunioncard(key, sunionCardArgs));
     }
 
     @Override

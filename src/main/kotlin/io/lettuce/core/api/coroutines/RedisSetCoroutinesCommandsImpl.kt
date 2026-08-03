@@ -51,14 +51,9 @@ internal class RedisSetCoroutinesCommandsImpl<K : Any, V : Any>(internal val ops
 
     override fun sdiff(vararg keys: K): Flow<V> = ops.sdiff(*keys).asFlow()
 
-    override suspend fun sdiffcard(key: K): Long? = ops.sdiffcard(key).awaitFirstOrNull()
-
     override suspend fun sdiffcard(key1: K, key2: K): Long? = ops.sdiffcard(key1, key2).awaitFirstOrNull()
 
     override suspend fun sdiffcard(keys: List<K>): Long? = ops.sdiffcard(keys).awaitFirstOrNull()
-
-    override suspend fun sdiffcard(key: K, sdiffCardArgs: SDiffCardArgs): Long? =
-        ops.sdiffcard(key, sdiffCardArgs).awaitFirstOrNull()
 
     override suspend fun sdiffcard(key1: K, key2: K, sdiffCardArgs: SDiffCardArgs): Long? =
         ops.sdiffcard(key1, key2, sdiffCardArgs).awaitFirstOrNull()
@@ -97,14 +92,9 @@ internal class RedisSetCoroutinesCommandsImpl<K : Any, V : Any>(internal val ops
 
     override fun sunion(vararg keys: K): Flow<V> = ops.sunion(*keys).asFlow()
 
-    override suspend fun sunioncard(key: K): Long? = ops.sunioncard(key).awaitFirstOrNull()
-
     override suspend fun sunioncard(key1: K, key2: K): Long? = ops.sunioncard(key1, key2).awaitFirstOrNull()
 
     override suspend fun sunioncard(keys: List<K>): Long? = ops.sunioncard(keys).awaitFirstOrNull()
-
-    override suspend fun sunioncard(key: K, sunionCardArgs: SUnionCardArgs): Long? =
-        ops.sunioncard(key, sunionCardArgs).awaitFirstOrNull()
 
     override suspend fun sunioncard(key1: K, key2: K, sunionCardArgs: SUnionCardArgs): Long? =
         ops.sunioncard(key1, key2, sunionCardArgs).awaitFirstOrNull()

@@ -77,17 +77,6 @@ public interface RedisSetCommands<K, V> {
     Long sdiff(ValueStreamingChannel<V> channel, K... keys);
 
     /**
-     * Compute the number of elements of the set stored at {@code key} without returning its members. With a single key, the
-     * difference is the set itself.
-     *
-     * @param key the key, must not be {@code null}.
-     * @return the cardinality of the set stored at {@code key}, or {@code 0} when {@code key} does not exist.
-     * @throws IllegalArgumentException if {@code key} is {@code null}.
-     * @since 7.7
-     */
-    Long sdiffcard(K key);
-
-    /**
      * Compute the number of elements in the difference between the set stored at {@code key1} and the set stored at
      * {@code key2}, without returning the difference itself. Non-existing keys are treated as empty sets; when {@code key1}
      * does not exist the result is {@code 0}.
@@ -112,18 +101,6 @@ public interface RedisSetCommands<K, V> {
      * @since 7.7
      */
     Long sdiffcard(List<K> keys);
-
-    /**
-     * Compute the number of elements of the set stored at {@code key} without returning its members, applying
-     * {@link SDiffCardArgs}. With a single key, the difference is the set itself.
-     *
-     * @param key the key, must not be {@code null}.
-     * @param sdiffCardArgs the command arguments ({@code LIMIT}), must not be {@code null}.
-     * @return the cardinality of the set stored at {@code key}; when a limit is set, at most that limit.
-     * @throws IllegalArgumentException if {@code key} or {@code sdiffCardArgs} is {@code null}.
-     * @since 7.7
-     */
-    Long sdiffcard(K key, SDiffCardArgs sdiffCardArgs);
 
     /**
      * Compute the number of elements in the difference between the set stored at {@code key1} and the set stored at
@@ -336,17 +313,6 @@ public interface RedisSetCommands<K, V> {
     Long sunion(ValueStreamingChannel<V> channel, K... keys);
 
     /**
-     * Compute the number of elements of the set stored at {@code key} without returning its members. With a single key, the
-     * union is the set itself.
-     *
-     * @param key the key, must not be {@code null}.
-     * @return the cardinality of the set stored at {@code key}, or {@code 0} when {@code key} does not exist.
-     * @throws IllegalArgumentException if {@code key} is {@code null}.
-     * @since 7.7
-     */
-    Long sunioncard(K key);
-
-    /**
      * Compute the number of distinct elements in the union of the sets stored at {@code key1} and {@code key2} without
      * returning the union itself. Non-existing keys are treated as empty sets.
      *
@@ -368,18 +334,6 @@ public interface RedisSetCommands<K, V> {
      * @since 7.7
      */
     Long sunioncard(List<K> keys);
-
-    /**
-     * Compute the number of elements of the set stored at {@code key} without returning its members, applying
-     * {@link SUnionCardArgs}. With a single key, the union is the set itself.
-     *
-     * @param key the key, must not be {@code null}.
-     * @param sunionCardArgs the command arguments ({@code APPROX}, {@code LIMIT}), must not be {@code null}.
-     * @return the cardinality of the set stored at {@code key}; when a limit is set, at most that limit.
-     * @throws IllegalArgumentException if {@code key} or {@code sunionCardArgs} is {@code null}.
-     * @since 7.7
-     */
-    Long sunioncard(K key, SUnionCardArgs sunionCardArgs);
 
     /**
      * Compute the number of distinct elements in the union of the sets stored at {@code key1} and {@code key2} without

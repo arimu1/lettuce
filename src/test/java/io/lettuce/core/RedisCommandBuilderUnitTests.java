@@ -287,17 +287,6 @@ class RedisCommandBuilderUnitTests {
     }
 
     @Test
-    void shouldCorrectlyConstructSunioncard() {
-
-        Command<String, String, ?> command = sut.sunioncard(MY_KEY);
-        ByteBuf buf = Unpooled.directBuffer();
-        command.encode(buf);
-
-        assertThat(buf.toString(StandardCharsets.UTF_8))
-                .isEqualTo("*3\r\n" + "$10\r\n" + "SUNIONCARD\r\n" + "$1\r\n" + "1\r\n" + "$4\r\n" + "hKey\r\n");
-    }
-
-    @Test
     void shouldCorrectlyConstructSunioncardTwoKeys() {
 
         Command<String, String, ?> command = sut.sunioncard(MY_KEY, "hKey2");
@@ -329,17 +318,6 @@ class RedisCommandBuilderUnitTests {
         assertThat(buf.toString(StandardCharsets.UTF_8))
                 .isEqualTo("*7\r\n" + "$10\r\n" + "SUNIONCARD\r\n" + "$1\r\n" + "2\r\n" + "$4\r\n" + "hKey\r\n" + "$5\r\n"
                         + "hKey2\r\n" + "$6\r\n" + "APPROX\r\n" + "$5\r\n" + "LIMIT\r\n" + "$4\r\n" + "1000\r\n");
-    }
-
-    @Test
-    void shouldCorrectlyConstructSdiffcard() {
-
-        Command<String, String, ?> command = sut.sdiffcard(MY_KEY);
-        ByteBuf buf = Unpooled.directBuffer();
-        command.encode(buf);
-
-        assertThat(buf.toString(StandardCharsets.UTF_8))
-                .isEqualTo("*3\r\n" + "$9\r\n" + "SDIFFCARD\r\n" + "$1\r\n" + "1\r\n" + "$4\r\n" + "hKey\r\n");
     }
 
     @Test

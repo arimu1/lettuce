@@ -2929,11 +2929,6 @@ public abstract class AbstractRedisReactiveCommands<K, V>
     }
 
     @Override
-    public Mono<Long> sdiffcard(K key) {
-        return createMono(() -> commandBuilder.sdiffcard(key));
-    }
-
-    @Override
     public Mono<Long> sdiffcard(K key1, K key2) {
         return createMono(() -> commandBuilder.sdiffcard(key1, key2));
     }
@@ -2941,11 +2936,6 @@ public abstract class AbstractRedisReactiveCommands<K, V>
     @Override
     public Mono<Long> sdiffcard(List<K> keys) {
         return createMono(() -> commandBuilder.sdiffcard(keys));
-    }
-
-    @Override
-    public Mono<Long> sdiffcard(K key, SDiffCardArgs sdiffCardArgs) {
-        return createMono(() -> commandBuilder.sdiffcard(key, sdiffCardArgs));
     }
 
     @Override
@@ -3250,11 +3240,6 @@ public abstract class AbstractRedisReactiveCommands<K, V>
     }
 
     @Override
-    public Mono<Long> sunioncard(K key) {
-        return createMono(() -> commandBuilder.sunioncard(key));
-    }
-
-    @Override
     public Mono<Long> sunioncard(K key1, K key2) {
         return createMono(() -> commandBuilder.sunioncard(key1, key2));
     }
@@ -3262,11 +3247,6 @@ public abstract class AbstractRedisReactiveCommands<K, V>
     @Override
     public Mono<Long> sunioncard(List<K> keys) {
         return createMono(() -> commandBuilder.sunioncard(keys));
-    }
-
-    @Override
-    public Mono<Long> sunioncard(K key, SUnionCardArgs sunionCardArgs) {
-        return createMono(() -> commandBuilder.sunioncard(key, sunionCardArgs));
     }
 
     @Override
